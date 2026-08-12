@@ -143,6 +143,32 @@ Check logs:
 journalctl -u sddm -b
 ```
 
+### Login screen freezes after entering credentials (hybrid GPU laptops)?
+On systems with hybrid graphics (e.g. NVIDIA Optimus + integrated Intel/AMD GPU), the login screen may freeze right after pressing Enter. This is usually caused by the Wayland greeter compositor failing, **not by this theme**.
+
+If your distro enables the Wayland greeter, make sure a compositor that works with your GPU is configured. For example, `/etc/sddm.conf.d/greeter-wayland.conf`:
+
+```ini
+[General]
+DisplayServer=wayland
+
+[Wayland]
+CompositorCommand=kwin_wayland --drm --no-lockscreen --no-global-shortcuts --locale1 --inputmethod plasma-keyboard
+```
+
+Using `kwin_wayland` (instead of e.g. `weston`, which may not be installed or may not drive the output) reliably avoids the freeze. After changing this, restart SDDM:
+
+```bash
+sudo systemctl restart sddm
+```
+
+If you boot straight into your desktop without any login screen, check that another display manager (like `plasmalogin` on KDE/CachyOS) is not shadowing SDDM:
+
+```bash
+sudo systemctl disable --now plasmalogin
+sudo systemctl enable sddm
+```
+
 ### Want to revert to default theme?
 ```bash
 sudo nano /etc/sddm.conf.d/sddm.conf
