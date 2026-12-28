@@ -29,10 +29,16 @@ if ! command -v sddm &> /dev/null; then
     exit 1
 fi
 
+if ! command -v sddm-greeter-qt6 &> /dev/null; then
+    echo "Error: This theme requires the Qt 6 SDDM greeter (sddm-greeter-qt6)."
+    exit 1
+fi
+
 # Backup existing theme if it exists
 if [ -d "$THEME_DIR" ]; then
     echo "Backing up existing theme..."
-    mv "$THEME_DIR" "${THEME_DIR}.backup.$(date +%Y%m%d_%H%M%S)"
+    THEME_BACKUP=$(mktemp -d "${THEME_DIR}.backup.XXXXXX")
+    mv -T -- "$THEME_DIR" "$THEME_BACKUP"
 fi
 
 # Create theme directory
@@ -41,23 +47,6 @@ mkdir -p "$THEME_DIR"
 
 # Copy theme files
 cp -r "$SCRIPT_DIR"/* "$THEME_DIR/"
-
-# Create metadata.desktop file
-cat > "$THEME_DIR/metadata.desktop" <<EOL
-[SddmGreeterTheme]
-Name=sddm-frieren-theme
-Description=Frieren: Beyond Journey's End themed SDDM login screen
-Author=moau-prog
-Website=https://github.com/moau-prog
-License=GPL-3.0-or-later
-Type=sddm-theme
-Version=1.0
-ConfigFile=Themes/theme.conf
-MainScript=Main.qml
-Theme-Id=sddm-frieren-theme
-Theme-API=2.0
-QtVersion=6
-EOL
 
 # Set correct permissions
 chown -R root:root "$THEME_DIR"
@@ -68,24 +57,40 @@ SDDM_CONF="/etc/sddm.conf.d/sddm.conf"
 mkdir -p /etc/sddm.conf.d
 
 if [ -f "$SDDM_CONF" ]; then
-    # Backup existing config
-    cp "$SDDM_CONF" "${SDDM_CONF}.backup.$(date +%Y%m%d_%H%M%S)"
-    # Update or add Current theme
-    if grep -q "^Current=" "$SDDM_CONF"; then
-        sed -i "s|^Current=.*|Current=${THEME_NAME}|" "$SDDM_CONF"
-    else
-        if grep -q "^\[Theme\]" "$SDDM_CONF"; then
-            sed -i "/^\[Theme\]/a Current=${THEME_NAME}" "$SDDM_CONF"
-        else
-            echo -e "\n[Theme]\nCurrent=${THEME_NAME}" >> "$SDDM_CONF"
-        fi
-    fi
+    CONF_BACKUP=$(mktemp "${SDDM_CONF}.backup.XXXXXX")
+    cp -p -- "$SDDM_CONF" "$CONF_BACKUP"
+    CONF_TARGET=$(readlink -f -- "$SDDM_CONF")
+    TEMP_CONF=$(mktemp "${CONF_TARGET}.XXXXXX")
+    trap 'rm -f -- "$TEMP_CONF"' EXIT
+    awk -v theme="$THEME_NAME" '
+        /^[[:blank:]]*\[/ {
+            if (in_theme && !has_current)
+                print "Current=" theme
+            in_theme = ($0 ~ /^[[:blank:]]*\[Theme\][[:space:]]*$/)
+            if (in_theme)
+                found_theme = 1
+            has_current = 0
+        }
+        in_theme && /^[[:blank:]]*Current[[:blank:]]*=/ {
+            if (!has_current)
+                print "Current=" theme
+            has_current = 1
+            next
+        }
+        { print }
+        END {
+            if (!found_theme)
+                print "\n[Theme]"
+            if (!found_theme || (in_theme && !has_current))
+                print "Current=" theme
+        }
+    ' "$SDDM_CONF" > "$TEMP_CONF"
+    chmod --reference="$SDDM_CONF" "$TEMP_CONF"
+    chown --reference="$SDDM_CONF" "$TEMP_CONF"
+    mv -- "$TEMP_CONF" "$CONF_TARGET"
+    trap - EXIT
 else
-    # Create new config file
-    cat > "$SDDM_CONF" <<EOL
-[Theme]
-Current=${THEME_NAME}
-EOL
+    printf '[Theme]\nCurrent=%s\n' "$THEME_NAME" > "$SDDM_CONF"
 fi
 
 echo ""

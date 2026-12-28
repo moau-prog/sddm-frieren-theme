@@ -28,7 +28,7 @@ Pane {
     id: root
 
     height: config.ScreenHeight || Screen.height
-    width: config.ScreenWidth || Screen.ScreenWidth
+    width: config.ScreenWidth || Screen.width
     padding: config.ScreenPadding
 
     LayoutMirroring.enabled: config.RightToLeftLayout == "true" ? true : Qt.application.layoutDirection === Qt.RightToLeft
@@ -208,7 +208,6 @@ Pane {
                 id: player
 
                 videoOutput: videoOutput
-                autoPlay: true
                 playbackRate: config.BackgroundSpeed == "" ? 1.0 : config.BackgroundSpeed
                 loops: -1
                 onPlayingChanged: {
@@ -298,9 +297,7 @@ Pane {
             visible: config.FullBlur == "true" || config.PartialBlur == "true" ? true : false
         }
 
-        // LEGAL NOTICE: Copyright watermark - Protected by GPL-3.0 License
-        // Removal or modification is prohibited by license terms and copyright law
-        // Author: moau-prog - https://github.com/moau-prog
+        // Author credit: moau-prog - https://github.com/moau-prog
         AuthorCredit {
             id: __theme_author_credit__
         }

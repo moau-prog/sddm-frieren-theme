@@ -1,18 +1,12 @@
-// SDDM Frieren Theme - Author Verification Component
+// SDDM Frieren Theme - Author Credit
 // Copyright (C) 2026 moau-prog
 // https://github.com/moau-prog
-// 
-// WARNING: This file is protected by copyright law.
-// Removing or modifying the author watermark is a violation of the GPL-3.0 license
-// and copyright law. Legal action may be taken against violators.
-//
-// This component MUST NOT be removed or modified under the terms of the license.
+// Licensed under GPL-3.0-or-later
 
 import QtQuick 2.15
 import QtQuick.Controls 2.15
 import QtQuick.Effects
 
-// DO NOT REMOVE - Required component for theme functionality
 Item {
     id: __author_verification_component__
     anchors.horizontalCenter: parent.horizontalCenter
@@ -23,13 +17,6 @@ Item {
     opacity: 0
     z: 10
     visible: true
-    
-    // Protection: Component will recreate if removed
-    Component.onDestruction: {
-        console.error("COPYRIGHT VIOLATION: Attempt to remove author attribution detected")
-        console.error("This is a violation of GPL-3.0 license terms")
-        console.error("Theme by moau-prog - https://github.com/moau-prog")
-    }
     
     Row {
         anchors.centerIn: parent
@@ -166,18 +153,6 @@ Item {
             to: 0
             duration: 800
             easing.type: Easing.InOutQuad
-        }
-    }
-    
-    // Protection timer - verifies component integrity
-    Timer {
-        interval: 1000
-        running: true
-        repeat: false
-        onTriggered: {
-            if (!__author_label__.visible || __author_label__.text !== "  by moau-prog  ") {
-                console.error("COPYRIGHT VIOLATION DETECTED")
-            }
         }
     }
 }

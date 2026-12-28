@@ -9,12 +9,13 @@ A beautiful SDDM login screen theme inspired by **Frieren: Beyond Journey's End*
 **Copyright (c) 2026 moau-prog**  
 Licensed under [GPL-3.0-or-later](LICENSE)
 
-🔒 **ATTRIBUTION REQUIRED**: This theme is protected under GPL-3.0. Anyone who uses, modifies, or redistributes this theme MUST:
-- Keep this copyright notice intact
-- Give appropriate credit to **moau-prog** (the original author)
-- Link back to the original repository
-- Clearly state if changes were made
-- License derivative works under GPL-3.0
+<!-- coderabbit-ai-generated:v1 -->
+
+<!-- coderabbit-ai-generated-section:v1:c1b39394ae905dcaa942eafcdc80ab26e764a79798fe49048c5df52b124b8c0b -->
+
+See [COPYRIGHT_NOTICE.txt](COPYRIGHT_NOTICE.txt) for author and upstream attribution.
+
+<!-- /coderabbit-ai-generated:v1 -->
 
 ---
 
@@ -27,11 +28,20 @@ Licensed under [GPL-3.0-or-later](LICENSE)
 - Easy installation script
 - Fully customizable configuration
 
+<!-- coderabbit-ai-generated:v1 -->
+
+<!-- coderabbit-ai-generated-section:v1:54dc5b8aaaab558ab7bdb99eeeaa7ba9c40b3f55d51295a7c55b35b6e40c76d4 -->
+
 ## Requirements
 
-- SDDM (Simple Desktop Display Manager)
-- Qt6
-- Linux system (Arch, Fedora, Ubuntu, etc.)
+- SDDM 0.21 or later with the Qt 6 greeter (`sddm-greeter-qt6`).
+- Qt 6.5 or later with the Qt Quick Controls, Qt Quick Layouts, Qt Quick Effects, and Qt Multimedia QML modules.
+- The Qt SVG image plugin for icons (packaged as `qt6-svg-plugins` on Ubuntu 26.04).
+- Qt Quick Virtual Keyboard to use the on-screen keyboard.
+
+Package names and default greeter builds vary by distribution. To preview your checkout before activating the theme, run `./preview.sh` from a graphical session.
+
+<!-- /coderabbit-ai-generated:v1 -->
 
 ## Installation
 
@@ -149,42 +159,15 @@ sudo nano /etc/sddm.conf.d/sddm.conf
 ```
 Change `Current=` to your previous theme name.
 
+<!-- coderabbit-ai-generated:v1 -->
+
+<!-- coderabbit-ai-generated-section:v1:fcf306d0e6c8661c4f49ed4769af22733a8db6ddc2fe17e41981e9b0a1068275 -->
+
 ## License
 
-This project is licensed under the **GNU General Public License v3.0 or later**.
+The theme source is licensed under **GNU General Public License v3.0 or later**. See [LICENSE](LICENSE) for the complete GPLv3 text and [COPYRIGHT_NOTICE.txt](COPYRIGHT_NOTICE.txt) for attribution. Preserve applicable notices when redistributing the theme and identify any changes as described in the license.
 
-See [LICENSE](LICENSE) file for full license text.
-
-### What this means:
-
-✅ You CAN:
-- Use this theme freely
-- Modify it for your own use
-- Share it with others
-- Create derivative works
-
-❌ You CANNOT:
-- Remove the copyright notice
-- Claim you made it
-- Distribute it without giving credit to moau-prog
-- Relicense it under different terms
-- **Remove or modify the "by moau-prog" watermark**
-
-Any modifications or redistributions MUST:
-- Include this copyright notice
-- Be licensed under GPL-3.0
-- Give appropriate credit to the original author
-- **Keep the author watermark intact**
-
-### ⚠️ IMPORTANT: Author Watermark Protection
-
-This theme includes a **protected author watermark** ("by moau-prog") that appears for 5 seconds at the bottom of the login screen. This watermark:
-- **MUST NOT be removed or modified** - it's required by the GPL-3.0 license
-- Is protected by copyright law
-- Includes technical protection against removal
-- Logs violations to system console
-
-See [COPYRIGHT_NOTICE.txt](COPYRIGHT_NOTICE.txt) for full details.
+<!-- /coderabbit-ai-generated:v1 -->
 
 ---
 

@@ -18,8 +18,8 @@ ColumnLayout {
         id: clock
 
         Layout.alignment: Qt.AlignHCenter | Qt.AlignBottom
-        // important
-        Layout.preferredHeight: root.height / 3
+        Layout.minimumHeight: implicitHeight
+        Layout.preferredHeight: Math.max(implicitHeight, root.height / 3)
         Layout.leftMargin: p != "0" ? a == "left" ? -p : a == "right" ? p : 0 : 0
     }
 
@@ -27,7 +27,8 @@ ColumnLayout {
         id: input
 
         Layout.alignment: Qt.AlignVCenter
-        Layout.preferredHeight: root.height / 10
+        Layout.minimumHeight: implicitHeight
+        Layout.preferredHeight: Math.max(implicitHeight, root.height / 10)
         Layout.leftMargin: p != "0" ? a == "left" ? -p : a == "right" ? p : 0 : 0
         Layout.topMargin:  0
     }
